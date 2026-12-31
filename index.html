@@ -3,215 +3,108 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>IS40 Final Dissertation · Progress diary</title>
-<meta name="description" content="Progress diary of an IS40 Final Dissertation on incident response in hotel networks.">
+<title>You were hacked</title>
+<meta name="description" content="QR code awareness demonstration for an IS40 Final Dissertation poster.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#0B163F">
+<meta name="theme-color" content="#05070d">
 <!--
-  Progress diary of the IS40 Final Dissertation.
-  Single static file. No scripts, no cookies, no forms, no external requests.
-  Do not add analytics or visit counting.
-
-  HOW TO UPDATE
-  1. Change the date in the line marked UPDATED.
-  2. Each bar has one number, written as style="--p:70". Change that number (0 to 100, no decimals).
-     The bar length and the percentage text follow it.
-  3. The big number at the top is the plain average of the nine work packages. Work it out again
-     and change it in the line marked OVERALL.
-  4. To add a diary entry, copy one <li> block in the DIARY list and put it first.
-  5. To mark a milestone as done, change class="todo" to class="done".
+  QR code awareness demonstration (IS40 Final Dissertation poster).
+  Single static file: no scripts, no cookies, no forms, no external requests (fonts, images and icons are inline).
+  Do not add analytics or scan counting: recording who scans would be data collection from people,
+  which needs the CCCU ethical approval first.
 -->
 <style>
-  :root { --navy: #0B163F; --blue: #003B95; --bright: #193AF5; --ink: #1E293B; --slate: #334155; --muted: #64748B;
-          --line: #D5DEEE; --pale: #E8EFFC; --paper: #F4F7FD; --white: #FFFFFF; --ok: #0F7B4F; --okbg: #E3F4EC; }
+  :root { --bg: #05070d; --panel: #0c1220; --line: #1c2640; --red: #ff2d3d; --green: #39ff88; --ink: #e9eef8; --muted: #9aa5bb; }
   * { box-sizing: border-box; }
-  html, body { margin: 0; background: var(--paper); color: var(--ink); }
-  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-size: 16px; line-height: 1.55; }
-  header { background: var(--navy); color: var(--white); padding: max(28px, env(safe-area-inset-top)) 20px 30px; }
-  .wrap { width: 100%; max-width: 860px; margin: 0 auto; }
-  .kicker { margin: 0; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: #C7D2FE; }
-  h1 { margin: 10px 0 12px; font-size: clamp(22px, 4.6vw, 32px); line-height: 1.22; font-weight: 700; text-wrap: balance; }
-  .who { margin: 0; font-size: 15px; color: #D5DEEE; }
-  .tag { display: inline-block; margin-top: 16px; padding: 5px 12px; border-radius: 999px; background: var(--bright); color: var(--white); font-size: 13px; font-weight: 600; }
-  main { padding: 22px 20px 8px; }
-  section { background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; margin: 0 0 18px; }
-  h2 { margin: 0 0 4px; font-size: 19px; color: var(--navy); }
-  .note { margin: 0 0 16px; font-size: 14px; color: var(--muted); }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); }
+  body {
+    min-height: 100svh; display: flex; flex-direction: column; align-items: center;
+    padding: max(18px, env(safe-area-inset-top)) 18px max(22px, env(safe-area-inset-bottom));
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; overflow-x: hidden;
+  }
+  body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 2;
+    background: repeating-linear-gradient(to bottom, rgba(255,255,255,.03) 0 1px, transparent 1px 3px); }
+  body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 1;
+    background: radial-gradient(ellipse at 50% 30%, rgba(255,45,61,.10), transparent 55%), radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,.7)); }
+  main, footer { position: relative; z-index: 3; width: 100%; max-width: 560px; }
+  main { text-align: center; }
 
-  .hero { display: grid; grid-template-columns: auto 1fr; gap: 6px 22px; align-items: center; }
-  .big { font-size: clamp(54px, 13vw, 84px); line-height: 1; font-weight: 800; color: var(--blue); letter-spacing: -.02em; }
-  .big small { font-size: .42em; font-weight: 700; }
-  .hero h2 { font-size: 21px; }
-  .track { height: 16px; border-radius: 999px; background: var(--pale); overflow: hidden; }
-  .fill { height: 100%; width: calc(var(--p) * 1%); border-radius: 999px; background: linear-gradient(90deg, var(--blue), var(--bright)); }
-  .hero .track { grid-column: 1 / -1; margin-top: 12px; }
-  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 18px; }
-  .stat { background: var(--paper); border-radius: 10px; padding: 12px 14px; }
-  .stat span { display: block; font-size: 13px; color: var(--muted); }
-  .stat b { font-size: 20px; color: var(--navy); }
+  .skull { display: block; width: min(52vw, 210px); height: auto; margin: 6px auto 4px; animation: jitter 3.2s steps(1) infinite both; }
+  .skull .ghost { animation: ghost 3.2s steps(1) infinite both; }
 
-  .rows { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) 3.2em; gap: 12px 14px; align-items: center; }
-  .rows .name { font-size: 15px; }
-  .rows .name em { display: block; font-style: normal; font-size: 13px; color: var(--muted); }
-  .rows .track { height: 10px; }
-  .rows .val { text-align: right; font-weight: 700; font-size: 15px; color: var(--navy); font-variant-numeric: tabular-nums; }
-  .rows .val::after { counter-reset: p var(--p); content: counter(p) "%"; }
-  .rows .full .fill { background: var(--ok); }
+  h1 { position: relative; margin: .1em 0 .15em; font-size: clamp(36px, 12vw, 66px); line-height: 1; letter-spacing: .04em;
+    text-transform: uppercase; color: var(--red); text-shadow: 2px 0 rgba(0,229,255,.35), -2px 0 rgba(255,0,90,.45), 0 0 22px rgba(255,45,61,.45); }
+  h1::before, h1::after { content: attr(data-text); position: absolute; inset: 0; color: var(--red); }
+  h1::before { text-shadow: -3px 0 rgba(0,229,255,.7); clip-path: inset(0 0 100% 0); animation: slice 3.2s steps(1) infinite both; }
+  h1::after  { text-shadow: 3px 0 rgba(255,0,90,.7);   clip-path: inset(100% 0 0 0); animation: slice2 3.2s steps(1) infinite both; }
 
-  ol { list-style: none; margin: 0; padding: 0; }
-  .miles li { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 10px; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--pale); font-size: 15px; }
-  .miles li:first-child { border-top: 0; }
-  .miles li::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--line); background: var(--white); align-self: center; }
-  .miles li.done::before { border-color: var(--ok); background: var(--ok); }
-  .miles li.next::before { border-color: var(--bright); }
-  .miles .when { font-size: 13px; color: var(--muted); white-space: nowrap; }
-  .miles li.done .when { color: var(--ok); font-weight: 600; }
+  .terminal { margin: 16px 0 6px; padding: 14px 16px; text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    color: var(--green); font-size: clamp(13px, 3.7vw, 16px); line-height: 1.65; box-shadow: 0 0 0 1px rgba(57,255,136,.06), 0 10px 30px rgba(0,0,0,.45); }
+  .terminal p { margin: 0; width: var(--w); white-space: nowrap; overflow: hidden; animation: type .55s steps(var(--n), end) both; }
+  .terminal p:nth-child(1) { --n: 18; --w: 18ch; animation-delay: .25s; }
+  .terminal p:nth-child(2) { --n: 25; --w: 25ch; animation-delay: .85s; }
+  .terminal p:nth-child(3) { --n: 24; --w: 24ch; animation-delay: 1.45s; }
+  .terminal p:nth-child(4) { --n: 16; --w: 16ch; animation-delay: 2.05s; color: var(--red); font-weight: 700; }
 
-  .diary li { display: grid; grid-template-columns: 6.2em minmax(0, 1fr); gap: 14px; padding: 11px 0; border-top: 1px solid var(--pale); font-size: 15px; }
-  .diary li:first-child { border-top: 0; }
-  .diary time { font-weight: 700; color: var(--blue); font-size: 14px; }
+  .warn { text-wrap: balance; margin: 14px 0 0; font-size: clamp(18px, 5vw, 22px); line-height: 1.45; font-weight: 700; color: var(--ink); }
+  .warn b { color: var(--red); }
 
-  footer { padding: 10px 20px max(28px, env(safe-area-inset-bottom)); text-align: center; font-size: 13px; line-height: 1.6; color: var(--muted); }
-  footer span { display: block; }
-  @media (max-width: 560px) {
-    .rows { grid-template-columns: minmax(0, 1fr) 3.2em; grid-auto-flow: row dense; gap: 6px 12px; }
-    .rows .name { grid-column: 1; margin-top: 10px; }
-    .rows .val { grid-column: 2; margin-top: 10px; align-self: start; }
-    .rows .track { grid-column: 1 / -1; }
+  .reveal { margin-top: 22px; padding: 18px 18px 8px; text-align: left; background: linear-gradient(180deg, #0d2418, #0a1710);
+    border: 1px solid #2a8a57; border-radius: 12px; box-shadow: 0 0 24px rgba(57,255,136,.12); animation: reveal .9s ease 2.9s both; }
+  .reveal h2 { text-wrap: balance; margin: 0 0 10px; color: var(--green); font-size: clamp(21px, 5.8vw, 27px); line-height: 1.2; }
+  .reveal p { text-wrap: pretty; margin: 0 0 12px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-size: clamp(17px, 4.6vw, 20px); line-height: 1.55; }
+
+  footer span { display: block; text-wrap: balance; }
+  footer { margin-top: 22px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-size: 13px; line-height: 1.55; color: var(--muted); text-align: center; }
+
+  @keyframes type   { from { width: 0; } to { width: var(--w); } }
+  @keyframes reveal { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  /* short displacements only, no flashing */
+  @keyframes jitter { 0% { transform: none; } 88% { transform: translate(2px, -1px); } 90% { transform: translate(-2px, 1px); } 92% { transform: none; } }
+  @keyframes ghost  { 0% { transform: none; opacity: 0; } 88% { transform: translate(3px, 0); opacity: .8; } 92% { transform: none; opacity: 0; } }
+  @keyframes slice  { 0% { clip-path: inset(0 0 100% 0); transform: none; } 86% { clip-path: inset(20% 0 55% 0); transform: translate(-4px, 0); } 89% { clip-path: inset(60% 0 15% 0); transform: translate(3px, 0); } 92% { clip-path: inset(0 0 100% 0); transform: none; } }
+  @keyframes slice2 { 0% { clip-path: inset(100% 0 0 0); transform: none; } 87% { clip-path: inset(45% 0 30% 0); transform: translate(4px, 0); } 90% { clip-path: inset(10% 0 70% 0); transform: translate(-3px, 0); } 93% { clip-path: inset(100% 0 0 0); transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; }
   }
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <p class="kicker">IS40 Final Dissertation · UCS · CCCU · 2026–2027</p>
-    <h1>An Investigation into Human Factors, Incident Response and Brand Damage in Hotel Networks</h1>
-    <p class="who">Francisco Martín Moreno · BSc (Hons) Computing, Digital Forensics and Cybersecurity</p>
-    <!-- UPDATED -->
-    <span class="tag">Progress diary · Updated 31 December 2026</span>
-  </div>
-</header>
-
 <main>
-<div class="wrap">
+  <!-- original pixel skull built from QR-like modules -->
+  <svg class="skull" viewBox="0 0 150 140" role="img" aria-label="Pixel skull">
+    <defs>
+      <g id="sk">
+        <path d="M50 0h50v10H50zM30 10h90v10H30zM20 20h110v10H20zM10 30h130v20H10zM0 50h30v10H0zM70 50h10v10H70zM120 50h30v10h-30zM0 60h20v20H0zM70 60h10v20H70zM130 60h20v20h-20zM0 80h30v10H0zM60 80h30v10H60zM120 80h30v10h-30zM10 90h60v10H10zM80 90h60v10H80zM20 100h40v10H20zM90 100h40v10H90zM30 110h90v10H30zM30 120h10v10H30zM50 120h10v10H50zM70 120h10v10H70zM90 120h10v10H90zM110 120h10v10h-10zM30 130h90v10H30z"/>
+      </g>
+    </defs>
+    <use href="#sk" class="ghost" fill="#00e5ff" opacity="0"/>
+    <use href="#sk" fill="#ff2d3d"/>
+  </svg>
 
-  <section>
-    <div class="hero">
-      <!-- OVERALL: change the number here and in --p on the next track -->
-      <div class="big">47<small>%</small></div>
-      <div>
-        <h2>Overall progress</h2>
-        <p class="note" style="margin:0">Average of the nine work packages below.</p>
-      </div>
-      <div class="track" style="--p:47"><div class="fill"></div></div>
-    </div>
-    <div class="stats">
-      <div class="stat"><span>Project week</span><b>12 of 30</b></div>
-      <div class="stat"><span>Milestones reached</span><b>2</b></div>
-      <div class="stat"><span>Next milestone</span><b>8 January 2027</b></div>
-    </div>
+  <h1 data-text="You were hacked">You were hacked</h1>
+
+  <div class="terminal" aria-hidden="true">
+    <p>&gt; QR code scanned</p>
+    <p>&gt; opening unknown link…</p>
+    <p>&gt; connection established</p>
+    <p>&gt; ACCESS GRANTED</p>
+  </div>
+
+  <p class="warn"><b>Be careful when scanning QR codes:</b> this is the main concern and problem in this Final Dissertation.</p>
+
+  <section class="reveal" aria-live="polite">
+    <h2>No worries,<br>you weren't hacked.</h2>
+    <p>This is the main purpose of this Final Dissertation: to look at the human reaction when you are hacked, and that is why I'm studying this field.</p>
+    <p>This is only a demonstration that you can't trust a simple QR code. It could be malicious.</p>
   </section>
-
-  <section>
-    <h2>Work packages</h2>
-    <p class="note">Status against the project plan of 30 weeks.</p>
-    <div class="rows">
-      <div class="name">Research proposal and ethics<em>Weeks 1–3</em></div>
-      <div class="track full" style="--p:100"><div class="fill"></div></div><div class="val" style="--p:100"></div>
-
-      <div class="name">Literature review<em>Sources read, database screening open</em></div>
-      <div class="track" style="--p:70"><div class="fill"></div></div><div class="val" style="--p:70"></div>
-
-      <div class="name">Publicly reported incidents<em>16 cases coded, target was 10</em></div>
-      <div class="track full" style="--p:100"><div class="fill"></div></div><div class="val" style="--p:100"></div>
-
-      <div class="name">Survey, interview guide and scenarios<em>Instruments ready</em></div>
-      <div class="track full" style="--p:100"><div class="fill"></div></div><div class="val" style="--p:100"></div>
-
-      <div class="name">Pilot<em>Next step</em></div>
-      <div class="track" style="--p:0"><div class="fill"></div></div><div class="val" style="--p:0"></div>
-
-      <div class="name">Survey and interviews<em>Weeks 13–20</em></div>
-      <div class="track" style="--p:0"><div class="fill"></div></div><div class="val" style="--p:0"></div>
-
-      <div class="name">Analysis and comparison<em>Not due yet</em></div>
-      <div class="track" style="--p:0"><div class="fill"></div></div><div class="val" style="--p:0"></div>
-
-      <div class="name">Framework and expert validation<em>Not due yet</em></div>
-      <div class="track" style="--p:0"><div class="fill"></div></div><div class="val" style="--p:0"></div>
-
-      <div class="name">Writing<em>17 of 34 sections in first draft</em></div>
-      <div class="track" style="--p:50"><div class="fill"></div></div><div class="val" style="--p:50"></div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Dissertation chapters</h2>
-    <p class="note">Share of the sections of each chapter that have a first draft.</p>
-    <div class="rows">
-      <div class="name">1 Introduction<em>7 of 8 sections</em></div>
-      <div class="track" style="--p:88"><div class="fill"></div></div><div class="val" style="--p:88"></div>
-
-      <div class="name">2 Literature Review<em>1 of 8 sections</em></div>
-      <div class="track" style="--p:13"><div class="fill"></div></div><div class="val" style="--p:13"></div>
-
-      <div class="name">3 Legal and Ethical Considerations<em>2 of 2 sections</em></div>
-      <div class="track full" style="--p:100"><div class="fill"></div></div><div class="val" style="--p:100"></div>
-
-      <div class="name">4 Methodology<em>6 of 7 sections</em></div>
-      <div class="track" style="--p:86"><div class="fill"></div></div><div class="val" style="--p:86"></div>
-
-      <div class="name">5 Findings<em>1 of 6 sections</em></div>
-      <div class="track" style="--p:17"><div class="fill"></div></div><div class="val" style="--p:17"></div>
-
-      <div class="name">6 Incident Response Framework<em>After the fieldwork</em></div>
-      <div class="track" style="--p:0"><div class="fill"></div></div><div class="val" style="--p:0"></div>
-
-      <div class="name">7 Discussion<em>After the findings</em></div>
-      <div class="track" style="--p:0"><div class="fill"></div></div><div class="val" style="--p:0"></div>
-
-      <div class="name">8 Conclusion<em>At the end of the project</em></div>
-      <div class="track" style="--p:0"><div class="fill"></div></div><div class="val" style="--p:0"></div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Milestones</h2>
-    <p class="note">Dates not yet reached are forecasts.</p>
-    <ol class="miles">
-      <li class="done"><span>Research proposal approved</span><span class="when">15 Oct 2026</span></li>
-      <li class="done"><span>Ethics review closed with the supervisor</span><span class="when">16 Dec 2026</span></li>
-      <li class="todo next"><span>Secondary research complete</span><span class="when">8 Jan 2027</span></li>
-      <li class="todo"><span>Instruments piloted</span><span class="when">8 Jan 2027</span></li>
-      <li class="todo"><span>Data collection complete</span><span class="when">26 Feb 2027</span></li>
-      <li class="todo"><span>Analysis and comparison complete</span><span class="when">19 Mar 2027</span></li>
-      <li class="todo"><span>Framework validated</span><span class="when">16 Apr 2027</span></li>
-      <li class="todo"><span>Full draft to supervisor</span><span class="when">23 Apr 2027</span></li>
-      <li class="todo"><span>Dissertation submitted</span><span class="when">7 May 2027</span></li>
-    </ol>
-  </section>
-
-  <section>
-    <h2>Diary</h2>
-    <p class="note">Newest first.</p>
-    <!-- DIARY -->
-    <ol class="diary">
-      <li><time datetime="2026-12-29">29 Dec 2026</time><span>Project website moved to its own domain and served over HTTPS.</span></li>
-      <li><time datetime="2026-12-16">16 Dec 2026</time><span>One-to-one meeting with the supervisor. Ethics review closed.</span></li>
-      <li><time datetime="2026-12-14">14 Dec 2026</time><span>Ethics application and working draft of the dissertation sent to the supervisor. Database searches run in Scopus, with 1,014 documents found before removing duplicates.</span></li>
-      <li><time datetime="2026-11-01">1 Nov 2026</time><span>Sixteen publicly reported incidents coded, against a target of ten.</span></li>
-      <li><time datetime="2026-10-15">15 Oct 2026</time><span>Research proposal approved.</span></li>
-      <li><time datetime="2026-09-28">28 Sep 2026</time><span>Project start.</span></li>
-    </ol>
-  </section>
-
-</div>
 </main>
 
 <footer>
+  <span>QR code awareness demonstration</span>
   <span>IS40 Final Dissertation · Francisco Martín Moreno</span>
-  <span>UCS · Canterbury Christ Church University</span>
+  <span>BSc (Hons) Computing, Digital Forensics and Cybersecurity</span>
   <span>This page uses no cookies, trackers or forms.</span>
 </footer>
 </body>
